@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS BaiTapTongHop;
+USE BaiTapTongHop;
+
+CREATE TABLE BOOK (
+	book_id CHAR(5) PRIMARY KEY,
+    book_name VARCHAR(200) NOT NULL,
+    book_amount INT CHECK(book_amount >= 0),
+    book_rental_price DECIMAL(10, 2) DEFAULT 5000
+);
+
+ALTER TABLE BOOK 
+ADD COLUMN entry_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+AFTER book_rental_price;
+
+CREATE TABLE BORROW_BOOKS (
+	borrow_id INT PRIMARY KEY AUTO_INCREMENT,
+    book_id CHAR(5),
+    FOREIGN KEY (book_id) REFERENCES BOOK(book_id),
+    borrow_date DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
